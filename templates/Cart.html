@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cart</title>
+  <!-- Correct Flask static reference -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <div class="Logo" id="Logo">
+      <h1>The <img src="{{ url_for('static', filename='CoffeeLogo.png') }}" class="CoffLogo"> <span class="span1">Corner</span></h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="{{ url_for('index') }}">HOME</a></li>
+        <li><a href="{{ url_for('about') }}">ABOUT US</a></li>
+        <li><a href="{{ url_for('contact') }}">CONTACT</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero" id="hero">
+    <div class="cart-container">
+      <h1>🛒 Your Cart</h1>
+
+      <div class="order-details">
+        <p><strong>Name:</strong> Papi Cholou</p>
+        <p><strong>Address:</strong> 6046 Lipata Street, Ila Johann Dapit, Lipata, Minglanilla, Cebu</p>
+        <p><strong>Checkout Option:</strong> Delivery</p>
+        <p><strong>Estimated Delivery:</strong> May 19, 2025 - 3:00 PM</p>
+      </div>
+
+      <table class="cart-table">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Subtotal</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+            <h2>Your Cart</h2>
+
+            {% if session.cart %}
+            <table border="1">
+                <tr>
+                    <th>Product</th><th>Price</th><th>Quantity</th><th>Total</th>
+                </tr>
+                {% for item in session.cart %}
+                <tr>
+                    <td>{{ item.name }}</td>
+                    <td>₱{{ item.price }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>₱{{ item.price * item.quantity }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+            {% else %}
+            <p>Your cart is empty.</p>
+            {% endif %}
+        </tbody>
+      </table>
+
+      <div class="total">
+        <strong>Total: ₱334</strong>
+      </div>
+
+      <form method="GET" class="checkout-options">
+          <label for="checkout-action">Choose action:</label>
+          <select name="action" id="checkout-action" required>
+            <option value="">--Select--</option>
+            <option value="checkout">Checkout</option>
+            <option value="cancel">Cancel</option>
+          </select>
+
+          <!-- Flask routes for buttons -->
+          <button type="submit" formaction="{{ url_for('closing') }}" class="checkout-btn">Checkout</button>
+          <button type="submit" formaction="{{ url_for('cancel') }}" class="checkout-btn" style="background-color: red;">Cancel</button>
+       </form>
+
+    </div>
+  </section>
+</body>
+</html>
